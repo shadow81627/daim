@@ -1,0 +1,14 @@
+{
+  "createdAt": 1797031670,
+  "description": "Website and custom CMS for Durack Civil.",
+  "image": "/img/portfolio/durack-civil.png",
+  "links": [
+    {
+      "link": "https://bigfish.design/work/project/durack-civil",
+      "tooltip": "Case study"
+    }
+  ],
+  "name": "Durack Civil",
+  "startDate": "2024-06-11T00:00:00Z",
+  "subheading": "Developer, Bigfish"
+}
