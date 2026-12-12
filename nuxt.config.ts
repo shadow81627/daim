@@ -280,12 +280,6 @@ export default defineNuxtConfig({
   build: {
     transpile: ['lodash-es', 'vuetify', 'iron-webcrypto', 'unhead'],
   },
-  // The module's fallback template renders the site logo as an <img> without a
-  // width, which fails prerender with "Image size cannot be determined".
-  // Our template draws text only. See shadow81627/daim#1262.
-  ogImage: {
-    defaults: { component: 'OgImageDaim' },
-  },
   vite: {
     vue: {
       template: {
