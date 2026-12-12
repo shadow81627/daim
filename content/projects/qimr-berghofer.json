@@ -1,0 +1,14 @@
+{
+  "createdAt": 1797031670,
+  "description": "Brand and digital platform for QIMR Berghofer, a medical research institute.",
+  "image": "/img/portfolio/qimr-berghofer.png",
+  "links": [
+    {
+      "link": "https://bigfish.design/work/project/qimr-berghofer",
+      "tooltip": "Case study"
+    }
+  ],
+  "name": "QIMR Berghofer",
+  "startDate": "2024-05-02T00:00:00Z",
+  "subheading": "Developer, Bigfish"
+}

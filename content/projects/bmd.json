@@ -1,0 +1,14 @@
+{
+  "createdAt": 1797031670,
+  "description": "Enterprise website for BMD, a national construction and infrastructure contractor.",
+  "image": "/img/portfolio/bmd.png",
+  "links": [
+    {
+      "link": "https://bigfish.design/work/project/bmd",
+      "tooltip": "Case study"
+    }
+  ],
+  "name": "BMD",
+  "startDate": "2024-08-02T00:00:00Z",
+  "subheading": "Developer, Bigfish"
+}
