@@ -20,6 +20,10 @@ module.exports = {
     assert: {
       preset: 'lighthouse:recommended',
       assertions: {
+        // csp-xss is informative (score null) once a CSP exists; the only
+        // remaining finding is script-src 'unsafe-inline', which needs a nonce
+        // CSP and therefore a nuxt-security upgrade. See #1264.
+        'csp-xss': WARN,
         'unused-javascript': WARN,
         'unused-css-rules': WARN,
         'non-composited-animations': WARN,
