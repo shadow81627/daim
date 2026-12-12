@@ -13,7 +13,7 @@ env:
 
 jobs:
   lint:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout 🧬
         uses: actions/checkout@v3.4.0
@@ -21,16 +21,16 @@ jobs:
             fetch-depth: 0
             persist-credentials: false
       - name: Setup node env 🟨
-        uses: actions/setup-node@v3.6.0
-        # with:
-        #   node-version: 16
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
       - name: Install dependencies 👨🏻‍💻
         run: yarn install
       - name: Lint ✨
         run: yarn run lint
 
   build:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout 🧬
         uses: actions/checkout@v3.4.0
@@ -38,9 +38,9 @@ jobs:
             fetch-depth: 0
             persist-credentials: false
       - name: Setup node env 🟨
-        uses: actions/setup-node@v3.6.0
-        # with:
-        #   node-version: 16
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
       # - name: Copy .env 📋
       #   run: php -r "file_exists('.env') || copy('.env.example', '.env');"
       - name: Install dependencies 👨🏻‍💻
@@ -55,7 +55,7 @@ jobs:
   release:
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
     needs: build
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -65,9 +65,9 @@ jobs:
             fetch-depth: 0
             persist-credentials: false
       - name: Setup Node.js 🟨
-        uses: actions/setup-node@v3.6.0
-        # with:
-        #     node-version: 16
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
       - name: Install dependencies 👨🏻‍💻
         run: yarn install
       - name: Release 🚀
