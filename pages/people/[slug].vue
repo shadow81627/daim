@@ -28,6 +28,7 @@
             :sizes="_srcset.size"
             :width="300"
             :height="300"
+            :alt="`${firstname} ${lastname}`"
             itemprop="image"
           ></v-img>
         </v-col>
@@ -71,6 +72,7 @@
                       size="x-large"
                       icon
                       :href="url"
+                      :aria-label="network"
                       rel="noopener"
                       itemprop="sameAs"
                       v-on="on"
