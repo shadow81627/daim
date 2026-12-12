@@ -136,7 +136,7 @@ export default defineNuxtConfig({
     'nuxt-schema-org',
     'nuxt-og-image',
     'nuxt-unhead',
-    // 'nuxt-security',
+    'nuxt-security',
     '@kevinmarrec/nuxt-pwa',
     '@nuxtjs/eslint-module',
     '@formkit/nuxt',
@@ -190,6 +190,10 @@ export default defineNuxtConfig({
     rateLimiter: false, // https://github.com/Baroshem/nuxt-security/issues/137
     headers: {
       contentSecurityPolicy: {
+        // No nonce support in nuxt-security 0.13, and Nuxt injects inline
+        // scripts, so script-src has to allow inline for now.
+        'default-src': ["'self'"],
+        'script-src': ["'self'", "'unsafe-inline'"],
         'img-src': ["'self'", 'data:', IMGPROXY_URL],
       },
     },
@@ -277,6 +281,9 @@ export default defineNuxtConfig({
     // },
   },
   nitro: {
+    // The raw node server does not compress; the CDN does in production.
+    // Compress here so the Lighthouse run audits the same thing users get.
+    compressPublicAssets: { gzip: true, brotli: true },
     prerender: {
       crawlLinks: true,
     },
