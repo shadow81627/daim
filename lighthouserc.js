@@ -12,7 +12,10 @@ module.exports = {
         '/blog/',
         '/contact/',
       ].map((path) => `http://localhost:3001${path}`),
-      staticDistDir: './.output/public',
+      // Audit the server output, not the static folder: the security headers
+      // (CSP) are added by the Nitro server and are invisible to a static file
+      // server. See shadow81627/daim#1264.
+      startServerCommand: 'PORT=3001 node .output/server/index.mjs',
     },
     assert: {
       preset: 'lighthouse:recommended',
