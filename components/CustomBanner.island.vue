@@ -79,6 +79,8 @@ const descriptionAttrs = computed(() => {
     <img
       :src="backgroundImage"
       crossorigin="anonymous"
+      width="1200"
+      height="630"
       style="
         object-fit: cover;
         position: absolute;

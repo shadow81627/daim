@@ -10,7 +10,7 @@ env:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     # container:
     #   image: mcr.microsoft.com/playwright:v1.40.0-jammy
     # defaults:
