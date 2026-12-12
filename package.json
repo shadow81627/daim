@@ -39,7 +39,7 @@
     "postinstall": "nuxi prepare"
   },
   "engines": {
-    "node": "18.x"
+    "node": "22.x"
   },
   "dependencies": {
     "@formkit/nuxt": "0.16.2",
